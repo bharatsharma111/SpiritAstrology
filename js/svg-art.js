@@ -9,13 +9,14 @@ window.ASTRO_SVG = {
    * Uses customLogoUrl if supplied in ASTRO_CONFIG.brand, falling back
    * cleanly to the built-in luminous golden circular zodiac/mandala emblem.
    */
-  brandLogo: function (sizeClass) {
+  brandLogo: function (sizeClass, isLazy) {
     var cfg = (window.ASTRO_CONFIG && window.ASTRO_CONFIG.brand) || {};
     var customUrl = (cfg.customLogoUrl || "").trim();
     var cls = sizeClass || "brand-emblem-svg";
     if (customUrl) {
       var safeUrl = customUrl.replace(/"/g, "&quot;");
-      return `<img src="${safeUrl}" alt="Spirit Astrology logo" class="${cls} brand-custom-logo" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />` +
+      var lazyAttr = isLazy ? ' loading="lazy"' : "";
+      return `<img src="${safeUrl}" alt="Spirit Astrology by Abinash Sharma — Online Vedic Astrology and Janam Kundli Emblem" class="${cls} brand-custom-logo"${lazyAttr} onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />` +
         `<span class="brand-fallback-wrap" style="display:none;">${this.brandMark(cls)}</span>`;
     }
     return this.brandMark(cls);
@@ -270,7 +271,7 @@ window.ASTRO_SVG = {
   serviceIllustration: function (iconId) {
     var icons = {
       kundali: `
-        <svg viewBox="0 0 140 140" class="service-art-svg" aria-hidden="true">
+        <svg viewBox="0 0 140 140" class="service-art-svg" role="img" aria-label="North Indian Janam Kundli birth chart analysis illustration">
           <defs>
             <radialGradient id="kGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#F3D57B" stop-opacity="0.28"/>
@@ -299,7 +300,7 @@ window.ASTRO_SVG = {
         </svg>
       `,
       vastu: `
-        <svg viewBox="0 0 140 140" class="service-art-svg" aria-hidden="true">
+        <svg viewBox="0 0 140 140" class="service-art-svg" role="img" aria-label="Vastu Purusha Mandala home and office Vastu consultation illustration">
           <defs>
             <radialGradient id="vGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#F3D57B" stop-opacity="0.28"/>
@@ -323,7 +324,7 @@ window.ASTRO_SVG = {
         </svg>
       `,
       hastrekha: `
-        <svg viewBox="0 0 140 140" class="service-art-svg" aria-hidden="true">
+        <svg viewBox="0 0 140 140" class="service-art-svg" role="img" aria-label="Hastrekha Vedic palmistry palm lines illustration">
           <defs>
             <radialGradient id="hGlow" cx="50%" cy="55%" r="50%">
               <stop offset="0%" stop-color="#F3D57B" stop-opacity="0.28"/>
@@ -347,7 +348,7 @@ window.ASTRO_SVG = {
         </svg>
       `,
       marriage: `
-        <svg viewBox="0 0 140 140" class="service-art-svg" aria-hidden="true">
+        <svg viewBox="0 0 140 140" class="service-art-svg" role="img" aria-label="Kundli matching for marriage consultation illustration">
           <defs>
             <radialGradient id="mGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#F3D57B" stop-opacity="0.3"/>
@@ -371,7 +372,7 @@ window.ASTRO_SVG = {
         </svg>
       `,
       karmakand: `
-        <svg viewBox="0 0 140 140" class="service-art-svg" aria-hidden="true">
+        <svg viewBox="0 0 140 140" class="service-art-svg" role="img" aria-label="Sacred Kalash and Diya for Vedic Karmakand and Puja guidance">
           <defs>
             <radialGradient id="pGlow" cx="50%" cy="42%" r="52%">
               <stop offset="0%" stop-color="#F3D57B" stop-opacity="0.34"/>
@@ -395,7 +396,7 @@ window.ASTRO_SVG = {
         </svg>
       `,
       career: `
-        <svg viewBox="0 0 140 140" class="service-art-svg" aria-hidden="true">
+        <svg viewBox="0 0 140 140" class="service-art-svg" role="img" aria-label="Rising Surya and constellation for career guidance by Janam Kundli">
           <defs>
             <radialGradient id="cGlow" cx="50%" cy="55%" r="52%">
               <stop offset="0%" stop-color="#F3D57B" stop-opacity="0.32"/>

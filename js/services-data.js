@@ -15,11 +15,11 @@ window.ASTRO_SERVICES = [
       hi: "कुंडली विश्लेषण"
     },
     shortDesc: {
-      en: "Birth-chart-based consultation where you may share your birth details and personal questions for thoughtful guidance.",
-      hi: "जन्म-कुंडली पर आधारित परामर्श, जहाँ आप अपने जन्म विवरण और व्यक्तिगत प्रश्न साझा कर सकते हैं।"
+      en: "Personalised Janam Kundli analysis by date and time of birth—complete birth chart analysis and practical Vedic astrology remedies.",
+      hi: "जन्म तिथि और समय के अनुसार व्यक्तिगत जन्म कुंडली विश्लेषण—संपूर्ण कुंडली अध्ययन एवं व्यावहारिक वैदिक उपाय।"
     },
     detailDesc: {
-      en: "A traditional Kundali consultation rooted in Sanskrit Jyotish principles. You may submit your date, time, and place of birth along with the questions you would like to discuss. Once received, Abinash Sharma will personally contact you to coordinate your consultation.",
+      en: "A traditional horoscope reading online rooted in Sanskrit Jyotish principles. Share your date, time, and place of birth for personalised Janam Kundli analysis by date and time of birth, planetary positions, and practical Vedic astrology remedies. Once received, Abinash Sharma will personally contact you to coordinate your phone or video call consultation.",
       hi: "संस्कृत ज्योतिष के पारंपरिक सिद्धांतों पर आधारित कुंडली विश्लेषण परामर्श। आप अपने प्रश्नों के साथ जन्म तिथि, जन्म समय और जन्म स्थान का विवरण साझा कर सकते हैं। अनुरोध प्राप्त होने के बाद अबिनाश शर्मा स्वयं आपसे संपर्क कर परामर्श का समय तय करेंगे।"
     },
     highlights: {
@@ -117,11 +117,11 @@ window.ASTRO_SERVICES = [
       hi: "विवाह संबंधी परामर्श"
     },
     shortDesc: {
-      en: "Traditional astrological consultation for marriage-related questions, offering respectful insight without false promises.",
-      hi: "विवाह से जुड़े प्रश्नों के लिए पारंपरिक ज्योतिषीय परामर्श—बिना किसी भ्रामक दावे के मर्यादित मार्गदर्शन।"
+      en: "Accurate Kundli matching and marriage prediction by date of birth—respectful Kundli matching for marriage without false promises.",
+      hi: "विवाह से जुड़े प्रश्नों के लिए पारंपरिक ज्योतिषीय परामर्श एवं कुंडली मिलान—बिना किसी भ्रामक दावे के मर्यादित मार्गदर्शन।"
     },
     detailDesc: {
-      en: "A dignified consultation space for individuals and families seeking astrological perspective on marriage-related questions or timing considerations. We provide balanced traditional insight without claiming guaranteed outcomes or promising compatibility results.",
+      en: "A dignified online astrology consultation for individuals and families seeking Kundli matching for marriage or marriage timing insight. We offer accurate Kundli matching and marriage prediction by date of birth based on classical Jyotish principles, without claiming guaranteed outcomes.",
       hi: "विवाह संबंधी प्रश्नों या समय से जुड़ी जिज्ञासाओं पर ज्योतिषीय दृष्टिकोण चाहने वाले व्यक्तियों और परिवारों के लिए मर्यादित परामर्श। हम बिना किसी निश्चित परिणाम या अनुकूलता की गारंटी का दावा किए संतुलित पारंपरिक दृष्टिकोण प्रदान करते हैं।"
     },
     highlights: {
@@ -185,11 +185,11 @@ window.ASTRO_SERVICES = [
       hi: "करियर मार्गदर्शन"
     },
     shortDesc: {
-      en: "Astrology-based consultation for career-related questions and decisions, offered calmly without outcome guarantees.",
-      hi: "करियर और कार्यक्षेत्र से जुड़े प्रश्नों के लिए ज्योतिष-आधारित शांत मार्गदर्शन—बिना किसी परिणाम की गारंटी के।"
+      en: "Career and business guidance by Janam Kundli—thoughtful career prediction by date of birth offered calmly without guarantees.",
+      hi: "करियर और कार्यक्षेत्र से जुड़े प्रश्नों के लिए जन्म कुंडली आधारित शांत मार्गदर्शन—बिना किसी परिणाम की गारंटी के।"
     },
     detailDesc: {
-      en: "Thoughtful astrology-based perspective for students, professionals, and individuals reflecting on career direction, work transitions, or educational choices. Guidance is offered honestly and respectfully without guaranteeing jobs, promotions, or specific results.",
+      en: "Thoughtful career and business guidance by Janam Kundli for students, professionals, and entrepreneurs reflecting on work transitions or study paths. Career prediction by date of birth is offered honestly and respectfully without guaranteeing jobs, promotions, or specific results.",
       hi: "विद्यार्थियों, पेशेवरों और कार्यक्षेत्र में दिशा या बदलाव पर विचार कर रहे व्यक्तियों के लिए ज्योतिष-आधारित शांत दृष्टिकोण। नौकरी, पदोन्नति या किसी निश्चित परिणाम की गारंटी दिए बिना सम्मानजनक और व्यावहारिक मार्गदर्शन प्रदान किया जाता है।"
     },
     highlights: {
@@ -207,6 +207,143 @@ window.ASTRO_SERVICES = [
     preparationNote: {
       en: "Including your birth date, time, and place (optional) helps provide context for chart-based career reflection.",
       hi: "जन्म तिथि, समय और स्थान (वैकल्पिक) देने से करियर से जुड़े ज्योतिषीय अवलोकन में सहायता मिलती है।"
+    }
+  }
+];
+
+/**
+ * Consultation Pricing Packages (Using ONLY the 6 existing services above)
+ * Synced directly with Supabase `consultations.service_type` and `public.services`.
+ */
+window.ASTRO_PACKAGES = [
+  {
+    id: "Single Service Consultation - ₹299",
+    slug: "single-service",
+    priceInr: 299,
+    priceDisplay: "₹299",
+    isPopular: false,
+    needsBirthDetails: true,
+    title: {
+      en: "Single Service Consultation",
+      hi: "एकल सेवा परामर्श"
+    },
+    optionLabel: {
+      en: "Single Service Consultation - ₹299",
+      hi: "एकल सेवा परामर्श (Single Service Consultation) - ₹299"
+    },
+    subtitle: {
+      en: "Focused 1-on-1 Consultation on Any 1 Service",
+      hi: "किसी 1 विशिष्ट सेवा पर व्यक्तिगत परामर्श"
+    },
+    desc: {
+      en: "Focused 1-on-1 phone or video call consultation on any 1 specific service from our existing service list (Kundali Analysis, Vastu Consultation, Hastrekha / Palmistry, Marriage-related Consultation, Karmakand / Puja Services, or Career Guidance) plus practical Vedic astrology remedies.",
+      hi: "हमारी मौजूदा 6 सेवाओं (कुंडली विश्लेषण, वास्तु, हस्तरेखा, विवाह संबंधी परामर्श, कर्मकांड / पूजा या करियर मार्गदर्शन) में से किसी एक पर केंद्रित 1-ऑन-1 परामर्श और व्यावहारिक वैदिक मार्गदर्शन।"
+    },
+    features: {
+      en: [
+        "Choose any 1 of our 6 traditional services",
+        "1-on-1 consultation on phone or video call",
+        "Practical guidance & Vedic astrology remedies",
+        "Bilingual support in Hindi or English"
+      ],
+      hi: [
+        "हमारी 6 सेवाओं में से कोई 1 सेवा चुनें",
+        "फ़ोन या वीडियो कॉल पर 1-ऑन-1 परामर्श",
+        "व्यावहारिक मार्गदर्शन एवं वैदिक उपाय",
+        "हिंदी या अंग्रेजी दोनों भाषाओं में सुविधा"
+      ]
+    },
+    cta: {
+      en: "Book Single Service — ₹299",
+      hi: "एकल सेवा बुक करें — ₹299"
+    }
+  },
+  {
+    id: "Complete Janam Kundli Reading - ₹499",
+    slug: "complete-janam-kundli",
+    priceInr: 499,
+    priceDisplay: "₹499",
+    isPopular: true,
+    needsBirthDetails: true,
+    badge: {
+      en: "Most Popular",
+      hi: "सबसे लोकप्रिय"
+    },
+    title: {
+      en: "Complete Janam Kundli Reading",
+      hi: "संपूर्ण जन्म कुंडली पठन"
+    },
+    optionLabel: {
+      en: "Complete Janam Kundli Reading - ₹499",
+      hi: "संपूर्ण जन्म कुंडली पठन (Complete Janam Kundli Reading) - ₹499"
+    },
+    subtitle: {
+      en: "Full Birth Chart Analysis & Life Guidance",
+      hi: "संपूर्ण जन्म-कुंडली विश्लेषण एवं जीवन मार्गदर्शन"
+    },
+    desc: {
+      en: "Personalised Janam Kundli analysis by date and time of birth—covering full birth chart analysis, planetary positions, marriage and career perspective, life guidance, and practical Vedic astrology remedies.",
+      hi: "जन्म तिथि, समय और स्थान के आधार पर संपूर्ण जन्म कुंडली विश्लेषण—ग्रह स्थिति, जीवन मार्गदर्शन, विवाह व करियर दृष्टि और व्यावहारिक वैदिक उपाय।"
+    },
+    features: {
+      en: [
+        "Full Janam Kundli & birth chart analysis",
+        "Planetary positions & dasha overview",
+        "Life guidance across career & marriage questions",
+        "Practical Vedic astrology remedies included"
+      ],
+      hi: [
+        "संपूर्ण जन्म कुंडली एवं ग्रह-स्थिति विश्लेषण",
+        "दशा और प्रमुख योगों की स्पष्ट व्याख्या",
+        "करियर व विवाह संबंधी प्रश्नों पर मार्गदर्शन",
+        "संतुलित और व्यावहारिक वैदिक उपाय"
+      ]
+    },
+    cta: {
+      en: "Book Kundli Reading — ₹499",
+      hi: "कुंडली पठन बुक करें — ₹499"
+    }
+  },
+  {
+    id: "All-in-One Complete Consultation - ₹999",
+    slug: "all-in-one",
+    priceInr: 999,
+    priceDisplay: "₹999",
+    isPopular: false,
+    needsBirthDetails: true,
+    title: {
+      en: "All-in-One Complete Consultation",
+      hi: "ऑल-इन-वन संपूर्ण परामर्श"
+    },
+    optionLabel: {
+      en: "All-in-One Complete Consultation - ₹999",
+      hi: "ऑल-इन-वन संपूर्ण परामर्श (All-in-One) - ₹999"
+    },
+    subtitle: {
+      en: "All 6 Existing Website Services Covered",
+      hi: "वेबसाइट की सभी 6 सेवाएँ एक साथ"
+    },
+    desc: {
+      en: "Comprehensive consultation covering Janam Kundli Analysis, Vastu Consultation, Hastrekha / Palmistry, Marriage-related Consultation, Karmakand / Puja Services, and Career Guidance together in one complete session.",
+      hi: "एक ही विस्तृत सत्र में वेबसाइट की सभी 6 सेवाएँ—कुंडली विश्लेषण, वास्तु परामर्श, हस्तरेखा, विवाह संबंधी परामर्श, कर्मकांड / पूजा और करियर मार्गदर्शन।"
+    },
+    features: {
+      en: [
+        "Includes Kundali Analysis & Marriage Consultation",
+        "Includes Vastu Consultation & Hastrekha / Palmistry",
+        "Includes Career Guidance & Karmakand / Puja Services",
+        "Complete Vedic astrology remedies & priority follow-up"
+      ],
+      hi: [
+        "कुंडली विश्लेषण एवं विवाह संबंधी परामर्श शामिल",
+        "वास्तु परामर्श एवं हस्तरेखा परामर्श शामिल",
+        "करियर मार्गदर्शन एवं कर्मकांड / पूजा मार्गदर्शन शामिल",
+        "संपूर्ण वैदिक उपाय एवं व्यक्तिगत फ़ॉलो-अप"
+      ]
+    },
+    cta: {
+      en: "Book All-in-One — ₹999",
+      hi: "ऑल-इन-वन बुक करें — ₹999"
     }
   }
 ];

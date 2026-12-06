@@ -6,7 +6,7 @@
  */
 window.ASTRO_I18N = {
   en: {
-    siteTitleSuffix: "Spirit Astrology by Abinash Sharma — Vedic Consultation",
+    siteTitleSuffix: "Spirit Astrology by Abinash Sharma | Online Vedic Astrology & Janam Kundli Consultation",
     skipToContent: "Skip to main content",
     brandName: "Spirit Astrology",
     brandByline: "by Abinash Sharma",
@@ -25,21 +25,55 @@ window.ASTRO_I18N = {
     },
 
     hero: {
-      badge: "Master of Arts in Sanskrit (Acharya) • 3 Years Experience",
-      headline: "Thoughtful Vedic Astrology & Sacred Guidance",
-      intro: "Welcome to Spirit Astrology by Abinash Sharma. Seek calm, respectful guidance across Kundali Analysis, Vastu, Hastrekha, Marriage, Karmakand, and Career queries. Submit your consultation request online, and Abinash Sharma will personally reach out to coordinate your session.",
-      primaryCta: "Request a Consultation",
+      badge: "Consultations starting at ₹299 • Master of Arts in Sanskrit (Acharya) • 3 Years Experience",
+      headline: "Online Vedic Astrology & Janam Kundli Consultation",
+      intro: "Welcome to Spirit Astrology by Abinash Sharma. Get trusted Vedic astrologer consultation on phone and video call for personalised Janam Kundli analysis by date and time of birth, Vastu, Hastrekha, Kundli matching for marriage, Karmakand, and career guidance. Book your online astrology consultation starting at ₹299—Abinash Sharma will personally reach out to coordinate your session.",
+      primaryCta: "Consultations Starting at ₹299 — Book Now",
       secondaryCta: "Explore Services",
-      note: "Consultation requests only — no automated calendar booking. Time is coordinated personally after your request."
+      note: "Consultation requests only — no automated calendar booking. Time is coordinated personally on phone or video call after your request."
     },
 
     homeServices: {
-      eyebrow: "Consultation Services",
-      heading: "Six Areas of Traditional Guidance",
-      subheading: "Select a service to learn how each consultation works or submit your request directly.",
+      eyebrow: "Our Consultation Services",
+      heading: "Janam Kundli, Birth Chart Analysis & Traditional Guidance",
+      subheading: "Explore our six core services—from horoscope reading online and Kundli matching for marriage to Vastu, Hastrekha, Karmakand, and career prediction by date of birth.",
       viewDetails: "View Details",
       requestThis: "Request This Service",
       viewAll: "View All Services & Details"
+    },
+
+    pricing: {
+      eyebrow: "Consultation Packages",
+      heading: "Transparent Consultation Pricing (₹299 – ₹999)",
+      subheading: "Choose a consultation plan built strictly around our six traditional services—whether you need one focused session, a complete Janam Kundli reading, or all services covered together."
+    },
+
+    faq: {
+      eyebrow: "Frequently Asked Questions",
+      heading: "About Online Astrology & Janam Kundli Consultations",
+      subheading: "Answers about our consultation packages, phone and video call sessions, birth chart analysis, and existing services.",
+      items: [
+        {
+          q: "What services are included in Spirit Astrology consultations?",
+          a: "We offer six traditional services: Kundali Analysis (personalised Janam Kundli analysis by date and time of birth), Vastu Consultation, Hastrekha / Palmistry, Marriage-related Consultation (Kundli matching for marriage), Karmakand / Puja Services, and Career Guidance."
+        },
+        {
+          q: "How much does an online astrology consultation cost?",
+          a: "Consultations start at ₹299 for a Single Service Consultation covering any 1 of our 6 services. Our most popular Complete Janam Kundli Reading is ₹499, and the All-in-One Complete Consultation covering all 6 services together is ₹999."
+        },
+        {
+          q: "How does the trusted Vedic astrologer consultation on phone and video call work?",
+          a: "Submit the consultation request form with your chosen package, mobile number, preferred language (Hindi or English), and optional birth details. Abinash Sharma personally contacts you to schedule a convenient phone or video call time."
+        },
+        {
+          q: "What details are needed for personalised Janam Kundli analysis or career prediction by date of birth?",
+          a: "Sharing your date of birth, exact birth time, and birthplace helps prepare your birth chart analysis ahead of the call for Kundali Analysis, career and business guidance by Janam Kundli, and accurate Kundli matching and marriage prediction by date of birth. If exact birth time is unavailable, you can still submit your request."
+        },
+        {
+          q: "Are Vedic astrology remedies included in the consultation?",
+          a: "Yes. Across Single Service (₹299), Complete Janam Kundli Reading (₹499), and All-in-One Complete Consultation (₹999), Abinash Sharma provides calm, practical Vedic astrology remedies rooted in Sanskrit Jyotish without fear-based claims."
+        }
+      ]
     },
 
     whyConsult: {
@@ -132,9 +166,9 @@ window.ASTRO_I18N = {
         name: "Full Name",
         mobile: "Mobile Number",
         email: "Email Address",
-        service: "Selected Service",
+        service: "Consultation Package",
         preferredLanguage: "Preferred Language for Consultation",
-        query: "Query / Message",
+        query: "Query / Message (Mention specific service for ₹299 plan if needed)",
         dob: "Date of Birth",
         birthTime: "Birth Time",
         birthPlace: "Birthplace"
@@ -145,7 +179,7 @@ window.ASTRO_I18N = {
         name: "Enter your full name",
         mobile: "10-digit mobile number (e.g. 9876543210)",
         email: "your.email@example.com (optional)",
-        serviceSelect: "Choose a consultation service",
+        serviceSelect: "Choose a consultation package (₹299 – ₹999)",
         query: "Briefly share your question or context (optional)",
         birthPlace: "City / Town / District, State (optional)"
       },
@@ -166,7 +200,7 @@ window.ASTRO_I18N = {
         mobileRequired: "Please enter your mobile number.",
         mobileInvalid: "Please enter a valid 10 to 15 digit mobile number.",
         emailInvalid: "Please enter a valid email address or leave it blank.",
-        serviceRequired: "Please select a consultation service.",
+        serviceRequired: "Please select a consultation package.",
         langRequired: "Please choose your preferred consultation language.",
         submitFailed: "Could not submit your request right now."
       },
@@ -287,21 +321,55 @@ window.ASTRO_I18N = {
     },
 
     hero: {
-      badge: "संस्कृत में स्नातकोत्तर (आचार्य) • 3 वर्ष का अनुभव",
-      headline: "संतुलित वैदिक ज्योतिष एवं पारंपरिक मार्गदर्शन",
-      intro: "स्पिरिट एस्ट्रोलॉजी (अबिनाश शर्मा द्वारा) में आपका स्वागत है। कुंडली विश्लेषण, वास्तु, हस्तरेखा, विवाह, कर्मकांड और करियर से जुड़े प्रश्नों पर शांत व मर्यादित मार्गदर्शन प्राप्त करें। ऑनलाइन अपना परामर्श अनुरोध भेजें; अबिनाश शर्मा स्वयं आपसे संपर्क कर परामर्श का समय तय करेंगे।",
-      primaryCta: "परामर्श का अनुरोध करें",
+      badge: "परामर्श ₹299 से शुरू • संस्कृत में स्नातकोत्तर (आचार्य) • 3 वर्ष का अनुभव",
+      headline: "ऑनलाइन वैदिक ज्योतिष एवं जन्म कुंडली परामर्श",
+      intro: "स्पिरिट एस्ट्रोलॉजी (अबिनाश शर्मा द्वारा) में आपका स्वागत है। फ़ोन और वीडियो कॉल पर कुंडली विश्लेषण, वास्तु, हस्तरेखा, विवाह संबंधी परामर्श, कर्मकांड और करियर मार्गदर्शन के लिए शांत व मर्यादित परामर्श प्राप्त करें। परामर्श ₹299 से शुरू हैं—अनुरोध के बाद अबिनाश शर्मा स्वयं आपसे संपर्क कर समय तय करेंगे।",
+      primaryCta: "₹299 से परामर्श शुरू — अभी बुक करें",
       secondaryCta: "सेवाएँ देखें",
-      note: "यह केवल परामर्श अनुरोध पोर्टल है—स्वचालित कैलेंडर बुकिंग नहीं। अनुरोध के बाद आपसे व्यक्तिगत रूप से संपर्क कर समय तय किया जाएगा।"
+      note: "यह केवल परामर्श अनुरोध पोर्टल है—स्वचालित कैलेंडर बुकिंग नहीं। अनुरोध के बाद फ़ोन या वीडियो कॉल के लिए व्यक्तिगत रूप से समय तय किया जाएगा।"
     },
 
     homeServices: {
       eyebrow: "परामर्श सेवाएँ",
       heading: "पारंपरिक मार्गदर्शन के छह प्रमुख क्षेत्र",
-      subheading: "प्रत्येक सेवा की प्रक्रिया जानने के लिए विवरण देखें या सीधे परामर्श अनुरोध भेजें।",
+      subheading: "प्रत्येक सेवा की प्रक्रिया जानने के लिए विवरण देखें या उपयुक्त परामर्श पैकेज चुनें।",
       viewDetails: "विवरण देखें",
       requestThis: "यह सेवा चुनें",
       viewAll: "सभी सेवाओं का विस्तृत विवरण देखें"
+    },
+
+    pricing: {
+      eyebrow: "परामर्श पैकेज",
+      heading: "स्पष्ट परामर्श शुल्क (₹299 – ₹999)",
+      subheading: "वेबसाइट की मौजूदा छह सेवाओं पर आधारित तीन सरल परामर्श पैकेज में से अपनी आवश्यकता अनुसार चुनें।"
+    },
+
+    faq: {
+      eyebrow: "सामान्य प्रश्न (FAQ)",
+      heading: "ऑनलाइन ज्योतिष एवं जन्म कुंडली परामर्श से जुड़े प्रश्न",
+      subheading: "हमारे परामर्श पैकेज, फ़ोन/वीडियो कॉल प्रक्रिया और सेवाओं से संबंधित महत्वपूर्ण जानकारी।",
+      items: [
+        {
+          q: "स्पिरिट एस्ट्रोलॉजी में कौन-सी सेवाएँ उपलब्ध हैं?",
+          a: "हमारी वेबसाइट पर छह पारंपरिक सेवाएँ उपलब्ध हैं: कुंडली विश्लेषण, वास्तु परामर्श, हस्तरेखा परामर्श, विवाह संबंधी परामर्श, कर्मकांड / पूजा सेवाएँ और करियर मार्गदर्शन।"
+        },
+        {
+          q: "परामर्श शुल्क कितना है?",
+          a: "एकल सेवा परामर्श ₹299 से शुरू होता है (किसी भी 1 सेवा के लिए)। संपूर्ण जन्म कुंडली पठन ₹499 का है, और ऑल-इन-वन संपूर्ण परामर्श ₹999 में सभी 6 सेवाओं को कवर करता है।"
+        },
+        {
+          q: "फ़ोन या वीडियो कॉल पर परामर्श कैसे तय होता है?",
+          a: "परामर्श अनुरोध फ़ॉर्म में अपना पैकेज, मोबाइल नंबर, पसंदीदा भाषा (हिंदी या अंग्रेजी) और वैकल्पिक जन्म विवरण भरें। अबिनाश शर्मा स्वयं आपसे संपर्क कर उपयुक्त समय तय करेंगे।"
+        },
+        {
+          q: "जन्म कुंडली और करियर या विवाह मार्गदर्शन के लिए क्या विवरण चाहिए?",
+          a: "जन्म तिथि, जन्म समय और जन्म स्थान देने से बातचीत से पहले कुंडली तैयार करने में सहायता मिलती है। यदि सटीक समय उपलब्ध न हो, तब भी आप अनुरोध भेज सकते हैं।"
+        },
+        {
+          q: "क्या परामर्श में वैदिक उपाय बताए जाते हैं?",
+          a: "हाँ। ₹299, ₹499 और ₹999—तीनों पैकेज में अबिनाश शर्मा बिना किसी भय या अतिशयोक्ति के व्यावहारिक वैदिक मार्गदर्शन एवं उपाय बताते हैं।"
+        }
+      ]
     },
 
     whyConsult: {
@@ -394,9 +462,9 @@ window.ASTRO_I18N = {
         name: "पूरा नाम",
         mobile: "मोबाइल नंबर",
         email: "ईमेल पता",
-        service: "चयनित सेवा",
+        service: "परामर्श पैकेज",
         preferredLanguage: "परामर्श के लिए पसंदीदा भाषा",
-        query: "प्रश्न / संदेश",
+        query: "प्रश्न / संदेश (₹299 पैकेज के लिए अपनी चुनी हुई सेवा लिख सकते हैं)",
         dob: "जन्म तिथि",
         birthTime: "जन्म समय",
         birthPlace: "जन्म स्थान"
@@ -407,7 +475,7 @@ window.ASTRO_I18N = {
         name: "अपना पूरा नाम लिखें",
         mobile: "10 अंकों का मोबाइल नंबर (जैसे 9876543210)",
         email: "example@email.com (वैकल्पिक)",
-        serviceSelect: "परामर्श सेवा चुनें",
+        serviceSelect: "परामर्श पैकेज चुनें (₹299 – ₹999)",
         query: "अपना प्रश्न या विषय संक्षेप में लिखें (वैकल्पिक)",
         birthPlace: "शहर / कस्बा / जिला, राज्य (वैकल्पिक)"
       },
@@ -428,7 +496,7 @@ window.ASTRO_I18N = {
         mobileRequired: "कृपया अपना मोबाइल नंबर दर्ज करें।",
         mobileInvalid: "कृपया 10 से 15 अंकों का मान्य मोबाइल नंबर दर्ज करें।",
         emailInvalid: "कृपया मान्य ईमेल पता लिखें या इसे खाली छोड़ दें।",
-        serviceRequired: "कृपया एक परामर्श सेवा चुनें।",
+        serviceRequired: "कृपया एक परामर्श पैकेज चुनें।",
         langRequired: "कृपया परामर्श के लिए अपनी पसंदीदा भाषा चुनें।",
         submitFailed: "अभी अनुरोध सहेजा नहीं जा सका।"
       },

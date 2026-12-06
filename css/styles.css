@@ -695,6 +695,144 @@ p {
   margin-bottom: 0.2rem;
 }
 
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.pricing-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.45rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-gold-glow);
+  border-color: var(--border-strong);
+}
+
+.pricing-card--popular {
+  background: linear-gradient(180deg, rgba(20, 35, 78, 0.96) 0%, #0F1B3D 100%);
+  border: 1.5px solid var(--accent-primary);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.pricing-badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
+  padding: 0.24rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #E2BF4C 0%, #D4AF37 100%);
+  color: var(--text-on-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pricing-subtitle {
+  font-size: 0.88rem;
+  color: var(--accent-hover);
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.pricing-price {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+  line-height: 1.1;
+  margin: 0.35rem 0 0.85rem;
+}
+
+.pricing-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.pricing-cta {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   FAQ Accordion Section
+   ========================================================================== */
+.faq-list {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.faq-item[open] {
+  border-color: var(--border-strong);
+}
+
+.faq-question {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.1rem 1.25rem;
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question::after {
+  content: "+";
+  color: var(--accent-hover);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.faq-item[open] .faq-question::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 1.25rem 1.15rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
+  padding-top: 0.85rem;
+}
+
+.faq-answer p {
+  margin: 0;
+}
+
 /* ==========================================================================
    Why Consult & Process Sections
    ========================================================================== */
@@ -1384,7 +1522,8 @@ select[aria-invalid="true"] {
     padding: 2.25rem 1.75rem;
   }
 
-  .services-grid {
+  .services-grid,
+  .pricing-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 

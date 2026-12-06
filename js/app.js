@@ -276,7 +276,7 @@
         <div class="footer-grid">
           <div>
             <div style="display:flex; align-items:center; gap:0.7rem; margin-bottom:0.8rem;">
-              <span class="brand-logo-slot">${window.ASTRO_SVG.brandLogo("brand-emblem-svg")}</span>
+              <span class="brand-logo-slot">${window.ASTRO_SVG.brandLogo("brand-emblem-svg", true)}</span>
               <div>
                 <h2 class="footer-heading" style="margin:0;">${escapeHtml(dict.brandName)}</h2>
                 <div class="brand-byline">${escapeHtml(dict.brandByline)}</div>
@@ -347,6 +347,43 @@
       `;
     }).join("");
 
+    var pricingCardsHtml = (window.ASTRO_PACKAGES || []).map(function (pkg) {
+      var cardCls = pkg.isPopular ? "pricing-card pricing-card--popular" : "pricing-card";
+      var badgeHtml = pkg.badge
+        ? `<span class="pricing-badge">${escapeHtml(pkg.badge[currentLang])}</span>`
+        : "";
+      var featuresHtml = (pkg.features && pkg.features[currentLang] || []).map(function (feat) {
+        return `<li>${escapeHtml(feat)}</li>`;
+      }).join("");
+      var btnCls = pkg.isPopular ? "btn btn-primary pricing-cta" : "btn btn-secondary pricing-cta";
+
+      return `
+        <article class="${cardCls}">
+          <div>
+            ${badgeHtml}
+            <h3>${escapeHtml(pkg.title[currentLang])}</h3>
+            <div class="pricing-subtitle">${escapeHtml(pkg.subtitle[currentLang])}</div>
+            <div class="pricing-price">${escapeHtml(pkg.priceDisplay)}</div>
+            <p class="pricing-desc">${escapeHtml(pkg.desc[currentLang])}</p>
+            <ul class="check-list">${featuresHtml}</ul>
+          </div>
+          <button type="button" class="${btnCls}" data-select-package="${escapeHtml(pkg.id)}">
+            ${escapeHtml(pkg.cta[currentLang])}
+          </button>
+        </article>
+      `;
+    }).join("");
+
+    var faqItemsHtml = ((dict.faq && dict.faq.items) || []).map(function (item, idx) {
+      var openAttr = idx === 0 ? " open" : "";
+      return `
+        <details class="faq-item"${openAttr}>
+          <summary class="faq-question">${escapeHtml(item.q)}</summary>
+          <div class="faq-answer"><p>${escapeHtml(item.a)}</p></div>
+        </details>
+      `;
+    }).join("");
+
     var whyPointsHtml = dict.whyConsult.points.map(function (pt) {
       return `
         <div class="point-card">
@@ -413,7 +450,18 @@
         </div>
       </section>
 
-      <section class="section-pad section-surface" aria-labelledby="why-heading">
+      <section class="section-pad section-surface" id="home-pricing-section" aria-labelledby="home-pricing-heading">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow-pill">${escapeHtml(dict.pricing.eyebrow)}</span>
+            <h2 id="home-pricing-heading">${escapeHtml(dict.pricing.heading)}</h2>
+            <p>${escapeHtml(dict.pricing.subheading)}</p>
+          </div>
+          <div class="pricing-grid">${pricingCardsHtml}</div>
+        </div>
+      </section>
+
+      <section class="section-pad" aria-labelledby="why-heading">
         <div class="container">
           <div class="split-layout">
             <div>
@@ -431,7 +479,7 @@
         </div>
       </section>
 
-      <section class="section-pad" aria-labelledby="process-heading">
+      <section class="section-pad section-surface" aria-labelledby="process-heading">
         <div class="container">
           <div class="section-header centered">
             <span class="eyebrow-pill">${escapeHtml(dict.process.eyebrow)}</span>
@@ -439,6 +487,17 @@
             <p>${escapeHtml(dict.process.subheading)}</p>
           </div>
           <div class="process-grid">${processHtml}</div>
+        </div>
+      </section>
+
+      <section class="section-pad" id="home-faq-section" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow-pill">${escapeHtml(dict.faq.eyebrow)}</span>
+            <h2 id="faq-heading">${escapeHtml(dict.faq.heading)}</h2>
+            <p>${escapeHtml(dict.faq.subheading)}</p>
+          </div>
+          <div class="faq-list">${faqItemsHtml}</div>
         </div>
       </section>
 
@@ -450,7 +509,7 @@
             <p>${escapeHtml(t().requestPage.intro)}</p>
           </div>
           <div class="form-layout">
-            ${buildConsultationFormCardHtml("")}
+            ${buildConsultationFormCardHtml("Complete Janam Kundli Reading - ₹499")}
             <aside aria-label="Contact & process summary">
               <div style="margin-bottom:1.25rem;">
                 ${renderContactPanelHtml(false)}
@@ -466,6 +525,30 @@
     `;
 
     initConsultationFormHandlers();
+
+    mainEl.querySelectorAll("[data-select-package]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var pkgId = btn.getAttribute("data-select-package");
+        var form = document.getElementById("consultation-request-form");
+        var resultRegion = document.getElementById("request-result-region");
+        if (form && form.hidden && resultRegion) {
+          resultRegion.innerHTML = "";
+          form.hidden = false;
+        }
+        var selectEl = document.getElementById("req-service");
+        if (selectEl && pkgId) {
+          selectEl.value = pkgId;
+          selectEl.dispatchEvent(new Event("change"));
+        }
+        var target = document.getElementById("home-request-heading") || selectEl;
+        if (target && typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        if (selectEl) {
+          setTimeout(function () { selectEl.focus({ preventScroll: true }); }, 250);
+        }
+      });
+    });
   }
 
   function renderAboutPage() {
@@ -566,11 +649,19 @@
     `;
   }
 
-  function buildConsultationFormCardHtml(preselectedService) {
+  function findPackageOrService(id) {
+    var pkg = (window.ASTRO_PACKAGES || []).find(function (p) { return p.id === id || p.slug === id; });
+    if (pkg) return pkg;
+    return (window.ASTRO_SERVICES || []).find(function (s) { return s.id === id || s.slug === id; }) || null;
+  }
+
+  function buildConsultationFormCardHtml(preselectedPackage) {
     var dict = t().requestPage;
-    var serviceOptionsHtml = window.ASTRO_SERVICES.map(function (svc) {
-      var selected = svc.id === preselectedService ? " selected" : "";
-      return `<option value="${escapeHtml(svc.id)}"${selected}>${escapeHtml(svc.title[currentLang])}</option>`;
+    var packageList = window.ASTRO_PACKAGES || [];
+    var serviceOptionsHtml = packageList.map(function (pkg) {
+      var selected = pkg.id === preselectedPackage ? " selected" : "";
+      var label = (pkg.optionLabel && pkg.optionLabel[currentLang]) || pkg.id;
+      return `<option value="${escapeHtml(pkg.id)}"${selected}>${escapeHtml(label)}</option>`;
     }).join("");
 
     var backendConfigured = window.ASTRO_STORAGE.isBackendConfigured();
@@ -713,13 +804,13 @@
 
     function updateBirthFieldsVisibility() {
       var val = serviceSelect.value;
-      var svc = window.ASTRO_SERVICES.find(function (s) { return s.id === val; });
-      if (!svc) {
+      var item = findPackageOrService(val);
+      if (!item) {
         birthBox.hidden = true;
         birthNotNeededBox.hidden = true;
         return;
       }
-      if (svc.needsBirthDetails) {
+      if (item.needsBirthDetails) {
         birthBox.hidden = false;
         birthNotNeededBox.hidden = true;
       } else {
@@ -803,7 +894,7 @@
         return;
       }
 
-      var svcObj = window.ASTRO_SERVICES.find(function (s) { return s.id === serviceVal; });
+      var svcObj = findPackageOrService(serviceVal);
       var includeBirth = Boolean(svcObj && svcObj.needsBirthDetails);
 
       var submitBtn = document.getElementById("req-submit-btn");
@@ -844,7 +935,9 @@
       var title = result.persistedToServer ? dict.confirmation.savedTitle : dict.confirmation.previewTitle;
       var body = result.persistedToServer ? dict.confirmation.savedBody : dict.confirmation.previewBody;
 
-      var serviceName = svcObj ? svcObj.title[currentLang] : result.record.service_type;
+      var serviceName = svcObj
+        ? ((svcObj.optionLabel && svcObj.optionLabel[currentLang]) || (svcObj.title && svcObj.title[currentLang]) || result.record.service_type)
+        : result.record.service_type;
       var prefLangLabel = result.record.preferred_language === "hi" ? dict.langOptions.hi : dict.langOptions.en;
 
       var summaryLines = [
@@ -920,9 +1013,19 @@
     var rootDict = t();
     document.title = dict.pageTitle;
 
+    var preselectedPackage = getUrlParam("package") || "";
+    var matchedPkg = (window.ASTRO_PACKAGES || []).find(function (p) {
+      return p.id === preselectedPackage || p.slug === preselectedPackage;
+    });
+    var preselectedValue = matchedPkg ? matchedPkg.id : "";
+
     var preselectedService = getUrlParam("service") || "";
-    var validIds = window.ASTRO_SERVICES.map(function (s) { return s.id; });
-    if (validIds.indexOf(preselectedService) === -1) preselectedService = "";
+    var matchedService = window.ASTRO_SERVICES.find(function (s) { return s.id === preselectedService; });
+    if (!preselectedValue && matchedService) {
+      preselectedValue = matchedService.id === "kundali"
+        ? "Complete Janam Kundli Reading - ₹499"
+        : "Single Service Consultation - ₹299";
+    }
 
     var mainEl = document.getElementById("main-content");
     mainEl.innerHTML = `
@@ -937,7 +1040,7 @@
       <section class="section-pad">
         <div class="container">
           <div class="form-layout">
-            ${buildConsultationFormCardHtml(preselectedService)}
+            ${buildConsultationFormCardHtml(preselectedValue)}
 
             <aside aria-label="Consultation process summary">
               <div class="contact-card" style="margin-bottom:1.25rem;">
@@ -956,6 +1059,12 @@
     `;
 
     initConsultationFormHandlers();
+    if (matchedService && matchedService.id !== "kundali") {
+      var queryEl = document.getElementById("req-query");
+      if (queryEl && !queryEl.value.trim()) {
+        queryEl.value = (currentLang === "hi" ? "चयनित सेवा: " : "Selected service: ") + matchedService.title[currentLang];
+      }
+    }
   }
 
   function renderContactPage() {
@@ -1101,9 +1210,11 @@
         return;
       }
 
-      var serviceFilterOptions = window.ASTRO_SERVICES.map(function (svc) {
-        var sel = activeServiceFilter === svc.id ? " selected" : "";
-        return `<option value="${escapeHtml(svc.id)}"${sel}>${escapeHtml(svc.title[currentLang])}</option>`;
+      var filterChoices = (window.ASTRO_PACKAGES || []).concat(window.ASTRO_SERVICES || []);
+      var serviceFilterOptions = filterChoices.map(function (item) {
+        var sel = activeServiceFilter === item.id ? " selected" : "";
+        var label = (item.optionLabel && item.optionLabel[currentLang]) || (item.title && item.title[currentLang]) || item.id;
+        return `<option value="${escapeHtml(item.id)}"${sel}>${escapeHtml(label)}</option>`;
       }).join("");
 
       mainEl.innerHTML = `
@@ -1249,8 +1360,10 @@
 
       var rowsHtml = filtered.map(function (r) {
         var rowKey = r.id || r.reference_id;
-        var svc = window.ASTRO_SERVICES.find(function (s) { return s.id === r.service_type; });
-        var svcTitle = svc ? svc.title[currentLang] : r.service_type;
+        var svc = findPackageOrService(r.service_type);
+        var svcTitle = svc
+          ? ((svc.optionLabel && svc.optionLabel[currentLang]) || (svc.title && svc.title[currentLang]) || r.service_type)
+          : r.service_type;
         var dateStr = r.created_at ? new Date(r.created_at).toLocaleString() : "";
         var statusVal = r.status || "Pending";
         var statusSlug = statusVal.toLowerCase();

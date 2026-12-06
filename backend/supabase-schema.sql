@@ -30,12 +30,15 @@ create table if not exists public.services (
 
 insert into public.services (id, slug, title_en, title_hi, needs_birth_details, is_active, sort_order)
 values
-  ('kundali', 'kundali', 'Kundali Analysis', 'कुंडली विश्लेषण', true, true, 1),
-  ('vastu', 'vastu', 'Vastu Consultation', 'वास्तु परामर्श', false, true, 2),
-  ('hastrekha', 'hastrekha', 'Hastrekha / Palmistry', 'हस्तरेखा परामर्श', false, true, 3),
-  ('marriage', 'marriage', 'Marriage-related Consultation', 'विवाह संबंधी परामर्श', true, true, 4),
-  ('karmakand', 'karmakand', 'Karmakand / Puja Services', 'कर्मकांड / पूजा सेवाएँ', false, true, 5),
-  ('career', 'career', 'Career Guidance', 'करियर मार्गदर्शन', true, true, 6)
+  ('Single Service Consultation - ₹299', 'single-service-299', 'Single Service Consultation - ₹299', 'एकल सेवा परामर्श - ₹299', true, true, 1),
+  ('Complete Janam Kundli Reading - ₹499', 'complete-janam-kundli-499', 'Complete Janam Kundli Reading - ₹499', 'संपूर्ण जन्म कुंडली पठन - ₹499', true, true, 2),
+  ('All-in-One Complete Consultation - ₹999', 'all-in-one-999', 'All-in-One Complete Consultation - ₹999', 'ऑल-इन-वन संपूर्ण परामर्श - ₹999', true, true, 3),
+  ('kundali', 'kundali', 'Kundali Analysis', 'कुंडली विश्लेषण', true, true, 11),
+  ('vastu', 'vastu', 'Vastu Consultation', 'वास्तु परामर्श', false, true, 12),
+  ('hastrekha', 'hastrekha', 'Hastrekha / Palmistry', 'हस्तरेखा परामर्श', false, true, 13),
+  ('marriage', 'marriage', 'Marriage-related Consultation', 'विवाह संबंधी परामर्श', true, true, 14),
+  ('karmakand', 'karmakand', 'Karmakand / Puja Services', 'कर्मकांड / पूजा सेवाएँ', false, true, 15),
+  ('career', 'career', 'Career Guidance', 'करियर मार्गदर्शन', true, true, 16)
 on conflict (id) do update
 set
   slug = excluded.slug,
